@@ -7,12 +7,15 @@ class GameUi{
     };
     constructor(){
         const get = selector => document.querySelector(selector);
+        //gamecontainer
+        this.gameContainer = get("#gameContainer");
         //screens 
         this.screens = {
             start:get("#startScreen"),
             game:get("#gameScreen"),
             end:get("#endScreen"),
         }
+
 
         //track
         this.track = get("#track");
@@ -189,6 +192,13 @@ class GameUi{
         this.volumeButton.classList.remove("show");
 
         this.muteButton.classList.add("show");
+    }
+
+    moveBackground(speed){
+        this.gameContainer.style.animation = `moveBackground ${speed}s linear infinite`;
+    }
+    stopBackground() {
+        this.gameContainer.style.animation = "none";
     }
         
 }

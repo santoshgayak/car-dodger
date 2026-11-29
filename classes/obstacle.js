@@ -2,7 +2,6 @@ class Obstacle{
 
     obstaceInterval = null;
     hasCollided = false;
-    obstacleSpeed = 50;
 
      obstacleSpeed ={
         "1": 60,
@@ -20,7 +19,7 @@ class Obstacle{
         this.obstacle = document.createElement("div");
         this.obstacleHeight = 180;
         this.obstacleWidth = 90;
-        this.velocity = 50;
+        this.velocity = 30;
         this.xPosition = xPosition;
         this.yPosition = -400;
 
@@ -33,8 +32,10 @@ class Obstacle{
         this.obstacle.classList.add("obstacle");
     }
     startMovingObstacle(level){
+        if (this.obstaceInterval !== null) return;
         this.obstaceInterval = setInterval(()=>{
-        this.yPosition += 1 + this.velocity;
+            this.velocity += 50;
+        this.yPosition = this.velocity;
         this.obstacle.style.top = this.yPosition + "px";
            if (this.yPosition > 1800) {
             this.stopMovingObstacle();

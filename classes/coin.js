@@ -3,13 +3,13 @@ class Coin {
     hascollided = false;
     value = 500;
     coinSpeed = {
-        "1": 50,
-        "2": 48,
-        "3": 46,
-        "4": 44,
-        "5": 40,
-        "6": 38,
-        "7": 34,
+        "1": 60,
+        "2": 58,
+        "3": 57,
+        "4": 55,
+        "5": 50,
+        "6": 45,
+        "7": 40,
         "8": 30,
         "9": 25,
         "10":10
@@ -19,7 +19,7 @@ class Coin {
         this.coin = document.createElement("div");
         this.coinHeight = 50;
         this.coinWidth = 50;
-        this.velocity = 25;
+        this.velocity = 30;
         this.xPosition = xPosition;
         this.yPosition = -400;
 
@@ -37,7 +37,7 @@ class Coin {
 
     startMovingCoin(level) {
         setInterval(() => {
-            this.yPosition += 5 + this.velocity;
+            this.yPosition += 1 + this.velocity;
             this.coin.style.top = this.yPosition + "px";
         }, this.coinSpeed[level]);
     }

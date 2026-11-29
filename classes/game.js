@@ -62,7 +62,7 @@ class Game{
         let counter = 0
         this.intervals.level = setInterval(()=>{
             counter++;
-            if(counter === 30){
+            if(counter === 10){
                 counter = 0;
                 newGame.levelUp();
             }
@@ -74,6 +74,8 @@ class Game{
             this.player.speed += 2;
         }
     }
+
+    
     //create divider line
     createDivider(){
         this.stopInterval(this.intervals, "divider");
@@ -183,6 +185,9 @@ class Game{
             this.createDivider();
             this.createCarObstacles();
             this.createCoins();
+
+            const duration = 2.6 - (this.level - 1) * 0.05;
+            this.gameUi.moveBackground(duration);
             Game.audios.background.playAudio();
             Game.audios.engine.stopLooping();
         }
@@ -251,7 +256,8 @@ class Game{
                 if(this.isGameOver()){
                     this.stopAllIntervals(this.intervals);
                     this.showEndScreen();        
-                    this.gameUi.updateEndScreenScoreBoard(this.player);   
+                    this.gameUi.updateEndScreenScoreBoard(this.player);  
+                    this.gameUi.stopBackground();
                     this.endGame();
                 };
             }

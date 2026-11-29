@@ -1,12 +1,13 @@
 class Divider{
 
 
-    dividerSpeed = 200;
+    dividerSpeed = 100;
+    movingInterval = null;
     constructor(yPosition, xPostion){
         this.divider = document.createElement("div");
-        this.dividerHeight = 100;
+        this.dividerHeight = 80;
         this.dividerWidth = 5;
-        this.velocity = 300;
+        this.velocity = 100;
         this.yPosition = yPosition;
         this.xPostion = xPostion;
 
@@ -20,9 +21,14 @@ class Divider{
 
     startMoving(level){
         this.dividerSpeed -= level;
-        setInterval(()=>{
+        this.deleteInterval(this.movingInterval);
+        this.movingInterval= setInterval(()=>{
         this.yPosition = this.yPosition + this.velocity;
         this.divider.style.top = this.yPosition + "px";
         } ,this.dividerSpeed);
+    }
+      deleteInterval(){
+        clearInterval(this.obstaceInterval);
+        this.clearInterval = null;
     }
 }

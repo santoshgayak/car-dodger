@@ -12,7 +12,7 @@ class Player{
     speed = 0 /// change later hardcoded
     distanceTravelled = 0 /// hardcoded change later
     engineCondition = 100;
-    velocity = 0.5;
+    velocity = 0.1;
     distanceInterval = null;
 
     keysPressed = {
@@ -36,7 +36,7 @@ class Player{
     }
 
     startMovingPlayer(){
-      const movingSpeed = 0.01 + this.velocity;
+      const movingSpeed = 0.1 + this.velocity;
       if(this.keysPressed["ArrowRight"] && (this.xPosition < 70)){
           this.xPosition += movingSpeed;   
       }
@@ -75,7 +75,7 @@ class Player{
     }
       
     positionPlayer(){
-        this.yPosition = 100;
+        this.yPosition = 80;
         this.player.style.bottom = this.yPosition + "px";
         const speedId = setInterval(()=>{
           this.speed += 1;
