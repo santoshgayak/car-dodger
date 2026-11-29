@@ -1,13 +1,13 @@
 class Divider{
 
 
-    dividerSpeed = 100;
+    dividerSpeed = 150;
     movingInterval = null;
     constructor(yPosition, xPostion){
         this.divider = document.createElement("div");
         this.dividerHeight = 80;
         this.dividerWidth = 5;
-        this.velocity = 100;
+        this.velocity = 150;
         this.yPosition = yPosition;
         this.xPostion = xPostion;
 
