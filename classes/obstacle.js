@@ -37,7 +37,7 @@ class Obstacle{
             this.velocity += 50;
         this.yPosition = this.velocity;
         this.obstacle.style.top = this.yPosition + "px";
-           if (this.yPosition > 1800) {
+           if (this.yPosition > 3000) {
             this.stopMovingObstacle();
             this.obstacle.remove();
         }
