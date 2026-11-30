@@ -123,6 +123,7 @@ class Game{
             this.track.appendChild(newCoin.coin);
             this.gameObjects.coins.push(newCoin);
             newCoin.startMovingCoin(this.level);
+            this.checkCoinsCollisionWithObstacle();
             coinsCount++;
         }, 300);
     }
@@ -236,6 +237,17 @@ class Game{
                 this.player.updateHighestScore();
                 this.gameUi.animateCoin();
             }
+        });    
+    }
+    checkCoinsCollisionWithObstacle(){
+         this.gameObjects.coins.forEach((coin, indexCoin) => {
+            this.gameObjects.obstacles.forEach((obstacle) =>{
+                const isColliding = this.dectectCollisionWithObstacle( obstacle.obstacle, coin.coin);
+                if (isColliding) {
+                    coin.coin.remove();
+                    this.gameObjects.coins.splice(indexCoin,1);
+                }
+            });
         });    
     }
     checkObstaclesCollision(){
