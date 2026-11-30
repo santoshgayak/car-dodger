@@ -354,17 +354,16 @@ body {
   padding: 20px;
   text-align: center;
   background-color: rgba(2, 2, 54, 0.5);
-  box-shadow: 0px 2px 100px rgba(3, 168, 250, 0.5);
+  box-shadow: 0px 2px 10px rgba(3, 168, 250, 0.5);
   border-radius: 10px;
   color: #dce0e7;
   animation: expand 1.3s alternate infinite;
   font-family: monospace;
-  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
 }
 .hitSpaceMessage h3 {
   text-align: center;
   width: 100%;
-  text-shadow: 0px 2px 5px rgb(8, 172, 242);
+  text-shadow: 0px 2px 5px rgb(242, 27, 8);
 }
 #track {
   width: 700px;
@@ -379,9 +378,9 @@ body {
 }
 
 .boundryLine {
-  width: 15px;
+  width: 30px;
   height: 100%;
-  background: linear-gradient(to right, rgb(213, 213, 4), red);
+  background: rgb(213, 213, 4);
   box-shadow: 0px 0px 30px black;
 }
 .rightBorderLine {
@@ -506,10 +505,10 @@ body {
 }
 .coin {
   background-color: transparent;
+  height: 200px;
   position: absolute;
   filter: drop-shadow(0px 2px 10px black);
   transition: all 1s linear;
-  scale: 0.9;
 }
 @keyframes spin {
   from {
@@ -530,7 +529,6 @@ body {
   background-size: cover;
   background-position: center;
   transition: all 2s linear;
-  scale: 0.9;
 }
 .player {
   transition: all 0.2s linear;
@@ -543,7 +541,6 @@ body {
   border-radius: 50px;
   filter: drop-shadow(0px -120px 30px rgba(252, 248, 232, 0.7));
   position: relative;
-  scale: 0.9;
 }
 
 .player.tiltLeft {

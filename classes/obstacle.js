@@ -19,10 +19,9 @@ class Obstacle{
         this.obstacle = document.createElement("div");
         this.obstacleHeight = 180;
         this.obstacleWidth = 90;
-        this.velocity = 30;
+        this.velocity = 10;
         this.xPosition = xPosition;
         this.yPosition = -400;
-
         this.obstacle.style.height = this.obstacleHeight + "px";
         this.obstacle.style.width = this.obstacleWidth + "px";
         this.obstacle.style.position = "absolute"
@@ -31,19 +30,23 @@ class Obstacle{
         this.obstacle.style.backgroundImage = `url("${background}")`;
         this.obstacle.classList.add("obstacle");
     }
-    startMovingObstacle(level){
-        if (this.obstaceInterval !== null) return;
-        this.obstaceInterval = setInterval(()=>{
-            this.velocity += 50;
-        this.yPosition = this.velocity;
+   startMovingObstacle(level) {
+
+    if (this.obstaceInterval !== null) return;
+
+    this.obstaceInterval = setInterval(() => {
+
+        this.yPosition += 100;
+
         this.obstacle.style.top = this.yPosition + "px";
-           if (this.yPosition > 3000) {
+
+        if (this.yPosition > 5000) {
             this.stopMovingObstacle();
             this.obstacle.remove();
         }
 
-        } ,this.obstacleSpeed[level])
-    }
+    }, 100);
+}
     stopMovingObstacle(){
         clearInterval(this.obstaceInterval);
     }

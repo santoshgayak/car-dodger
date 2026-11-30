@@ -2,17 +2,18 @@ class Coin {
 
     hascollided = false;
     value = 500;
+    coinsInterval = null;
     coinSpeed = {
         "1": 60,
         "2": 58,
         "3": 57,
         "4": 55,
-        "5": 50,
-        "6": 45,
-        "7": 40,
-        "8": 30,
-        "9": 25,
-        "10":10
+        "5": 54,
+        "6": 53,
+        "7": 52,
+        "8": 51,
+        "9": 50,
+        "10":49
     }
 
     constructor(xPosition, background) {
@@ -36,9 +37,13 @@ class Coin {
     }
 
     startMovingCoin(level) {
-        setInterval(() => {
+        if(this.coinsInterval !== null ) return;
+        const coinsInterval = setInterval(() => {
             this.yPosition += 1 + this.velocity;
             this.coin.style.top = this.yPosition + "px";
         }, this.coinSpeed[level]);
+    }
+     stopMovingCoins(){
+        clearInterval(this.coinsInterval);
     }
 }
