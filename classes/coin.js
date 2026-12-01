@@ -39,7 +39,7 @@ class Coin {
     startMovingCoin(level) {
         if(this.coinsInterval !== null ) return;
         const coinsInterval = setInterval(() => {
-            this.yPosition += 1 + this.velocity;
+            this.yPosition += 100;
             this.coin.style.top = this.yPosition + "px";
         }, this.coinSpeed[level]);
     }

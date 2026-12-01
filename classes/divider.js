@@ -1,34 +1,49 @@
-class Divider{
 
+class Divider {
 
-    dividerSpeed = 150;
+    dividerSpeed = 100;
+
     movingInterval = null;
-    constructor(yPosition, xPostion){
+
+    constructor(yPosition, xPosition) {
+
         this.divider = document.createElement("div");
+
         this.dividerHeight = 80;
         this.dividerWidth = 5;
-        this.velocity = 150;
+
         this.yPosition = yPosition;
-        this.xPostion = xPostion;
+        this.xPosition = xPosition;
 
         this.divider.style.height = this.dividerHeight + "px";
         this.divider.style.width = this.dividerWidth + "px";
-        this.divider.style.position = "absolute"
+        this.divider.style.position = "absolute";
         this.divider.style.top = this.yPosition + "px";
-        this.divider.style.left = this.xPostion + "%";
+        this.divider.style.left = this.xPosition + "%";
+
         this.divider.classList.add("divider");
     }
 
-    startMoving(level){
-        this.dividerSpeed -= level;
-        this.deleteInterval(this.movingInterval);
-        this.movingInterval= setInterval(()=>{
-        this.yPosition = this.yPosition + this.velocity;
-        this.divider.style.top = this.yPosition + "px";
-        } ,this.dividerSpeed);
+    startMoving(level) {
+
+        if (this.movingInterval !== null) return;
+
+        this.movingInterval = setInterval(() => {
+
+            this.yPosition += 200;
+
+            this.divider.style.top = this.yPosition + "px";
+
+            if (this.yPosition > 5000) {
+                this.stopMovingDividers();
+                this.divider.remove();
+            }
+
+        }, this.dividerSpeed - level);
     }
-      deleteInterval(){
-        clearInterval(this.obstaceInterval);
-        this.clearInterval = null;
+
+    stopMovingDividers() {
+        clearInterval(this.movingInterval);
+        this.movingInterval = null;
     }
 }

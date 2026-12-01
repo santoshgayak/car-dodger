@@ -9,6 +9,9 @@ class GameUi{
         const get = selector => document.querySelector(selector);
         //gamecontainer
         this.gameContainer = get("#gameContainer");
+        
+        //level up message
+        this.levelMessage = get("#levelMessage");
         //screens 
         this.screens = {
             start:get("#startScreen"),
@@ -52,6 +55,16 @@ class GameUi{
         this.hearts = document.querySelectorAll(".heart");
 
     } //constructor ends
+
+
+
+    showLevelUpMessage(level) {
+        this.levelMessage.textContent = `${level}`;
+        this.levelMessage.classList.add("show");
+        setTimeout(() => {
+            this.levelMessage.classList.remove("show");
+        }, 1000);
+    }
 
     // screen displays
    renderStartScreen() {

@@ -72,6 +72,7 @@ class Game{
         if(this.level < 10){
             this.level++;
             this.player.speed += 2;
+            this.gameUi.showLevelUpMessage(this.level);
         }
     }
 
@@ -187,7 +188,7 @@ class Game{
             this.createCarObstacles();
             this.createCoins();
 
-            const duration = 2.6 - (this.level - 1) * 0.05;
+            const duration = 2- (this.level - 1) * 0.05;
             this.gameUi.moveBackground(duration);
             Game.audios.background.playAudio();
             Game.audios.engine.stopLooping();
