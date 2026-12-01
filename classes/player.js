@@ -36,7 +36,7 @@ class Player{
     }
 
     startMovingPlayer(){
-      const movingSpeed = 0.5 + this.velocity;
+      const movingSpeed = 0.2 + this.velocity;
       if(this.keysPressed["ArrowRight"] && (this.xPosition < 70)){
           this.xPosition += movingSpeed;   
       }
@@ -75,7 +75,7 @@ class Player{
     }
       
     positionPlayer(){
-        this.yPosition = 80;
+        this.yPosition = 70;
         this.player.style.bottom = this.yPosition + "px";
         const speedId = setInterval(()=>{
           this.speed += 1;

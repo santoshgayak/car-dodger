@@ -19,7 +19,8 @@ class Game{
     gameObjects = {
         dividers: [],
         obstacles:[],
-        coins: []
+        coins: [],
+        dents: [],
     }
 
     obstacleImages = {
@@ -31,6 +32,10 @@ class Game{
     }
     coinsImage = {
         goldCoin:"assets/images/Shiny Gold Star Coin.png"
+    }
+    dentImage ={
+        dentImg:"/assets/images/Realistic Cracked Asphalt Pothole Asset.png"
+
     }
     keysPressed = {
         space: false
@@ -128,6 +133,38 @@ class Game{
             coinsCount++;
         }, 300);
     }
+    //create dent 
+
+// Create dents
+createDents() {
+
+    this.stopInterval(this.intervals, "dent");
+
+    const dentsPosition = [12, 43, 73];
+
+    this.intervals.dent = setInterval(() => {
+
+        const xPosition = dentsPosition[
+            Math.floor(Math.random() * dentsPosition.length)
+        ];
+
+        const newDent = new Dent(xPosition, this.dentImage.dentImg);
+        this.track.appendChild(newDent.dent);
+        this.gameObjects.dents.push(newDent);
+        newDent.startMovingDent(this.level);
+        //this.checkDentsCollisionWithObstacle();
+
+    }, 1000);
+}
+
+
+
+
+
+
+
+
+
     //stop interval
     stopInterval(intervals, intervalType){
         clearInterval(intervals[intervalType]);
@@ -187,9 +224,11 @@ class Game{
             this.createDivider();
             this.createCarObstacles();
             this.createCoins();
+            this.createDents();
 
             const duration = 2- (this.level - 1) * 0.05;
             this.gameUi.moveBackground(duration);
+            this.gameUi.showLevelUpMessage(this.level);
             Game.audios.background.playAudio();
             Game.audios.engine.stopLooping();
         }

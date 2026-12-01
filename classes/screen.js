@@ -59,7 +59,7 @@ class GameUi{
 
 
     showLevelUpMessage(level) {
-        this.levelMessage.textContent = `${level}`;
+        this.levelMessage.textContent = ` ${level}`;
         this.levelMessage.classList.add("show");
         setTimeout(() => {
             this.levelMessage.classList.remove("show");

@@ -30,7 +30,7 @@ class Divider {
 
         this.movingInterval = setInterval(() => {
 
-            this.yPosition += 200;
+            this.yPosition += 100;
 
             this.divider.style.top = this.yPosition + "px";
 
