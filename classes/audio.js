@@ -9,9 +9,11 @@ class GameAudio {
         collision: "./assets/audio/u-mgq59j5ayf-sound-effect-car-crash-394903_hozLuvL7.mp3",
         heartPop: "./assets/audio/universfield-bubble-pop-06-351337.mp3",
         coinCollection: "./assets/audio/mixkit-fairy-arcade-sparkle-866_4jncl9xk.wav",
-        engine: "./assets/audio/dragon-studio-car-engine-372477.mp3"
-    };
- 
+        engine: "./assets/audio/dragon-studio-car-engine-372477.mp3",
+        pothole:"./assets/audio/car_pothole_bump.wav",
+        newLevel: "./assets/audio/universfield-level-up-08-402152.mp3"
+    }
+
     constructor(type){
         this.audio = document.createElement("audio");
         this.audio.src = GameAudio.gameAudio[type];

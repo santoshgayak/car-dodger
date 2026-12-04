@@ -1,8 +1,8 @@
 class GameUi{
     static warningColors = {
         3: "none",
-        2: "rgba(227, 79, 10, 0.4)",
-        1: "rgba(243, 79, 67, 0.7)",
+        2: "rgba(227, 79, 10, 0.2)",
+        1: "rgba(243, 79, 67, 0.6)",
         0: "none"
     };
     constructor(){
@@ -42,6 +42,7 @@ class GameUi{
 
         //coin icon in board
         this.coinImg = get("#coinImg");
+        this.engineImg = get("#engine");
 
         // End game score board
         this.endStats = {
@@ -128,14 +129,19 @@ class GameUi{
         void this.coinImg.offsetWidth;
         this.coinImg.classList.add("animate");
     }
+     //animate coin
+    animateEngine(){
+        this.engineImg.classList.remove("animate");
+        void this.engineImg.offsetWidth;
+        this.engineImg.classList.add("animate");
+    }
     setEngineCondition(){
         const engineCondition = newGame.player.getEngineCondition();
         this.liveStats.engineConditionContainer.textContent = engineCondition + " %";
+        this.animateEngine();
     }
 
-    increaseSpeedometer(){
-
-    }
+   
 
     // Update live game scoreboard
     updateScoreBoard(player) {
@@ -199,11 +205,8 @@ class GameUi{
     }
       showMuteButton() {
         console.log(" Show mute button called")
-
         this.volumeButton.classList.add("hide");
-
         this.volumeButton.classList.remove("show");
-
         this.muteButton.classList.add("show");
     }
 

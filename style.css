@@ -93,7 +93,7 @@ body {
   filter: drop-shadow(0px 2px 6px rgba(233, 139, 7, 0.4));
 }
 #coinImg.animate {
-  animation: recieveCoin 0.3s linear;
+  animation: scale 0.3s linear;
 }
 
 .heart {
@@ -151,7 +151,9 @@ body {
   content: "";
   background-color: #0ff503;
 }
-
+#engine.animate {
+  animation: scale 0.3s linear;
+}
 .gameContainer {
   scale: 1;
   width: 100%;
@@ -383,13 +385,16 @@ body {
   width: auto;
   position: absolute;
   left: 50%;
+  width: 100%;
   transform: translateX(-50%);
   font-size: 10rem;
   padding: 20px;
   text-align: center !important;
-  background-color: rgba(2, 2, 54, 0.5);
+  background-color: rgba(2, 2, 54, 0.2);
   box-shadow: 0px 2px 10px rgba(3, 250, 118, 0.5);
   border-radius: 10px;
+  border-left: none;
+  border-right: none;
   color: #dce0e7;
   animation: expand 1.3s alternate infinite;
   font-family: monospace;
@@ -671,12 +676,12 @@ animations
     transform: rotate(30deg);
   }
 }
-@keyframes recieveCoin {
+@keyframes scale {
   0% {
     scale: 1;
   }
   100% {
-    scale: 1.2;
+    scale: 2;
     filter: drop-shadow(0px 2px 30px gold);
   }
 }
