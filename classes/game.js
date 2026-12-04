@@ -36,7 +36,7 @@ class Game{
     }
 
     dentImage ={
-        dentImg:"/assets/images/Realistic Cracked Asphalt Pothole Asset.png"
+        dentImg:"assets/images/Realistic Cracked Asphalt Pothole Asset.png"
     }
 
     keysPressed = {
